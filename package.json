@@ -1,0 +1,143 @@
+{
+  "name": "txflow",
+  "version": "0.1.0",
+  "description": "Reliable EVM transaction lifecycle management for application backends: persisted state machine, reconciliation of ambiguous RPC outcomes, reorg-aware confirmations and nonce recovery.",
+  "keywords": [
+    "ethereum",
+    "evm",
+    "transactions",
+    "nonce",
+    "reorg",
+    "viem",
+    "state-machine",
+    "sqlite"
+  ],
+  "license": "MIT",
+  "author": "jwin345-spec",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jwin345-spec/txflow.git"
+  },
+  "homepage": "https://github.com/jwin345-spec/txflow#readme",
+  "bugs": "https://github.com/jwin345-spec/txflow/issues",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./sqlite": {
+      "import": {
+        "types": "./dist/sqlite.d.ts",
+        "default": "./dist/sqlite.js"
+      },
+      "require": {
+        "types": "./dist/sqlite.d.cts",
+        "default": "./dist/sqlite.cjs"
+      }
+    },
+    "./viem": {
+      "import": {
+        "types": "./dist/viem.d.ts",
+        "default": "./dist/viem.js"
+      },
+      "require": {
+        "types": "./dist/viem.d.cts",
+        "default": "./dist/viem.cjs"
+      }
+    },
+    "./testing": {
+      "import": {
+        "types": "./dist/testing.d.ts",
+        "default": "./dist/testing.js"
+      },
+      "require": {
+        "types": "./dist/testing.d.cts",
+        "default": "./dist/testing.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "example": "tsx examples/ambiguous-send.ts",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "tsup": {
+    "entry": {
+      "index": "src/index.ts",
+      "sqlite": "src/store/sqlite.ts",
+      "viem": "src/provider/viem.ts",
+      "testing": "src/testing/index.ts"
+    },
+    "format": [
+      "esm",
+      "cjs"
+    ],
+    "dts": {
+      "compilerOptions": {
+        "ignoreDeprecations": "6.0"
+      }
+    },
+    "sourcemap": true,
+    "clean": true,
+    "target": "node20",
+    "platform": "node",
+    "splitting": true,
+    "treeshake": true,
+    "external": [
+      "better-sqlite3",
+      "viem"
+    ]
+  },
+  "peerDependencies": {
+    "better-sqlite3": ">=11.0.0",
+    "viem": "^2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "better-sqlite3": {
+      "optional": true
+    },
+    "viem": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "better-sqlite3": "^12.11.1",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "viem": "^2.58.8",
+    "vitest": "^4.1.12"
+  }
+}
